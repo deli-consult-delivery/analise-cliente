@@ -7,7 +7,8 @@
   // Não roda dentro de moldura de outro site (o GitHub Pages não permite o cabeçalho frame-ancestors).
   if (window.top !== window.self) { document.documentElement.textContent = 'Abra este link diretamente no navegador.'; return; }
   var token = new URLSearchParams(location.search).get('t') || '';
-  var estado = { analise: null, finalizada: false, ocupado: false, rascunhos: {} };
+  // travaObs: finalizar ou aprovar todos em andamento; as observações ficam travadas para nenhum texto se perder.
+  var estado = { analise: null, finalizada: false, ocupado: false, travaObs: false, rascunhos: {} };
   var AREA_CLASSE = { 'Visibilidade': 'visibilidade', 'Cardápio': 'cardapio', 'Promoções': 'promocoes', 'Clientes': 'clientes', 'Operação': 'operacao' };
   var TONS = { ruim: 1, bom: 1, meta: 1 };
   var CORES_GRUPO = { novos: 1, frequentes: 1, recuperados: 1, alerta: 1 };
@@ -172,7 +173,7 @@
       ta.rows = 2; ta.maxLength = 1000;
       ta.placeholder = 'Ex.: pode fazer, mas só na semana que vem';
       ta.value = !estado.finalizada && estado.rascunhos[it.numero] !== undefined ? estado.rascunhos[it.numero] : (it.observacao || '');
-      ta.disabled = estado.finalizada;
+      ta.disabled = estado.finalizada || estado.travaObs;
       var salvo = el('span', 'obs-salvo', '');
       salvo.setAttribute('aria-live', 'polite');
       var tempo = null;
@@ -231,8 +232,11 @@
       if (marcador && marcador.isConnected) marcador.textContent = 'Observação salva.';
       aviso('');
     }, function (e) {
-      aviso('Sua observação do item ' + n + ' ainda não foi salva. ' + e.message);
-      throw e;
+      // Propaga com a mensagem específica: quem chamou (finalizar, aprovar todos) mostra este mesmo aviso.
+      var erro = new Error('Sua observação do item ' + n + ' ainda não foi salva. ' + e.message);
+      erro.codigo = e.codigo;
+      aviso(erro.message);
+      throw erro;
     });
   }
 
@@ -256,12 +260,22 @@
       .catch(function (e) { estado.ocupado = false; renderBarra(); renderPropostas(); aviso(e.message); });
   }
 
+  // Liga ou desliga a trava das caixas de observação já na tela (finalizar e aprovar todos).
+  function travarObs(sim) {
+    estado.travaObs = sim;
+    Array.prototype.forEach.call(document.querySelectorAll('#propostas textarea'), function (t) {
+      t.disabled = estado.finalizada || sim;
+    });
+  }
+
   function aprovarTodos() {
     if (estado.finalizada || estado.ocupado) return;
     estado.ocupado = true; renderBarra();
-    esperarSalvamentos().then(function () { return emOrdem(function () { return { acao: 'aprovar_todos' }; }); })
-      .then(function (r) { estado.ocupado = false; aviso(''); aplicar(r.analise); })
-      .catch(function (e) { estado.ocupado = false; renderBarra(); aviso(e.message); });
+    var pedido = esperarSalvamentos();
+    travarObs(true);
+    pedido.then(function () { return emOrdem(function () { return { acao: 'aprovar_todos' }; }); })
+      .then(function (r) { estado.ocupado = false; travarObs(false); aviso(''); aplicar(r.analise); })
+      .catch(function (e) { estado.ocupado = false; travarObs(false); renderBarra(); aviso(e.message); });
   }
 
   // Enfileira o salvamento de todo rascunho; rejeita se algum falhar ou se ainda sobrar texto sem salvar.
@@ -283,9 +297,11 @@
       if (!window.confirm('Você ainda não respondeu nenhum item. Enviar assim mesmo? Nada será alterado na sua loja.')) return;
     } else if (n.falta > 0 && !window.confirm(n.falta + (n.falta === 1 ? ' item ficou' : ' itens ficaram') + ' sem resposta. Enviar assim mesmo?')) return;
     estado.ocupado = true; renderBarra();
-    esperarSalvamentos().then(function () { return emOrdem(function () { return { acao: 'finalizar' }; }); })
-      .then(function (r) { estado.ocupado = false; aviso(''); aplicar(r.analise); window.scrollTo({ top: 0 }); })
-      .catch(function (e) { estado.ocupado = false; renderBarra(); aviso(e.message); });
+    var pedido = esperarSalvamentos();
+    travarObs(true);
+    pedido.then(function () { return emOrdem(function () { return { acao: 'finalizar' }; }); })
+      .then(function (r) { estado.ocupado = false; travarObs(false); aviso(''); aplicar(r.analise); window.scrollTo({ top: 0 }); })
+      .catch(function (e) { estado.ocupado = false; travarObs(false); renderBarra(); aviso(e.message); });
   }
 
   var blocoPropostas = null;
