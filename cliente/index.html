@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://czyanilrverorwenikqw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="api-analise" content="https://czyanilrverorwenikqw.supabase.co/functions/v1/analise-cliente">
+<meta name="theme-color" content="#111111">
+<title>Análise da sua loja | Consult Delivery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="pagina">
+  <header class="topo">
+    <div class="topo-dentro">
+      <div class="marca-linha">
+        <span class="marca">Consult <span>Delivery</span></span>
+        <span class="marca-traco"></span>
+        <span class="topo-data" id="topo-data"></span>
+      </div>
+      <h1 id="titulo"><span id="titulo-a">Análise da sua loja</span><br><span class="destaque" id="titulo-b"></span></h1>
+      <p class="resumo" id="resumo"></p>
+      <div class="kpis" id="kpis"></div>
+    </div>
+  </header>
+  <div class="faixa"></div>
+
+  <main class="conteudo" id="conteudo" aria-live="polite">
+    <section class="estado" id="estado"><p>Carregando a análise…</p></section>
+  </main>
+
+  <div class="barra" id="barra" hidden>
+    <div class="barra-dentro">
+      <span class="contagem" id="contagem"></span>
+      <button type="button" class="finalizar" id="finalizar">Finalizar e enviar</button>
+    </div>
+    <p class="aviso" id="aviso" role="status" hidden></p>
+  </div>
+</div>
+<noscript><p class="estado">Ative o JavaScript para ver a análise.</p></noscript>
+</body>
+</html>
