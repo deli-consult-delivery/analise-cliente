@@ -35,6 +35,14 @@
   </main>
 
   <div class="barra" id="barra" hidden>
+    <div class="confirmar" id="confirmar" role="alertdialog" aria-labelledby="confirmar-titulo" aria-describedby="confirmar-texto" hidden>
+      <p class="confirmar-titulo" id="confirmar-titulo">Antes de finalizar</p>
+      <p class="confirmar-texto" id="confirmar-texto"></p>
+      <div class="confirmar-botoes">
+        <button type="button" class="bt-voltar" id="voltar-responder">Voltar e responder</button>
+        <button type="button" class="bt-mesmo" id="finalizar-mesmo">Finalizar assim mesmo</button>
+      </div>
+    </div>
     <div class="barra-dentro">
       <span class="contagem" id="contagem"></span>
       <button type="button" class="finalizar" id="finalizar">Finalizar e enviar</button>

@@ -115,6 +115,34 @@ button:focus-visible, textarea:focus-visible { outline: 3px solid var(--vermelho
 .finalizar:disabled { background: #3A3A3A; color: #BDBDBD; }
 .aviso { max-width: 1040px; margin: 8px auto 0; color: var(--kpi-meta); font-size: 14px; }
 
+/* Aviso antes de finalizar com itens sem resposta (dentro da página, sem alert/confirm do navegador). */
+.confirmar { max-width: 1040px; margin: 0 auto 12px; background: var(--branco); color: var(--tinta); border-radius: 14px; padding: 16px 18px; border-left: 6px solid var(--kpi-meta); }
+.confirmar-titulo { margin: 0 0 4px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--nota-texto); }
+.confirmar-texto { margin: 0 0 12px; font-size: 16px; font-weight: 600; line-height: 1.45; }
+.confirmar-botoes { display: flex; gap: 10px; flex-wrap: wrap; }
+.confirmar-botoes button { flex: 1 1 200px; min-height: 48px; border-radius: 999px; font-size: 15px; font-weight: 800; }
+.bt-voltar { border: none; background: var(--vermelho-vivo); color: var(--branco); }
+.bt-mesmo { border: 2px solid var(--preto); background: var(--branco); color: var(--tinta); }
+
+/* Depois de finalizada: resumo e itens que ainda podem ser respondidos. */
+.resumo-final { list-style: none; margin: 0 0 12px; padding: 0; display: flex; gap: 10px; flex-wrap: wrap; }
+.resumo-final li { background: var(--preto-2); border-radius: 12px; padding: 10px 14px; font-size: 15px; color: #E4E4E4; }
+.resumo-final b { font-size: 22px; font-weight: 800; margin-right: 4px; }
+.resumo-final .r-ap b { color: var(--kpi-bom); } .resumo-final .r-rc b { color: var(--kpi-ruim); } .resumo-final .r-sem b { color: var(--kpi-meta); }
+.ainda { margin-top: 18px; padding-top: 16px; border-top: 1px solid #3A3A3A; }
+.ainda h3 { margin: 0 0 4px; font-size: 18px; color: var(--kpi-meta); }
+.ainda p { margin: 0 0 12px; }
+.ainda-atalhos { display: flex; gap: 8px; flex-wrap: wrap; }
+.bt-ir { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--kpi-meta); background: transparent; color: var(--branco); font-size: 14px; font-weight: 700; }
+.completados { margin-top: 12px !important; color: var(--kpi-bom) !important; font-weight: 600; }
+.item.pendente { border-color: var(--kpi-meta); }
+.item-pendente { align-self: flex-start; background: var(--nota); color: var(--nota-texto); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+.recusa { display: flex; flex-direction: column; gap: 10px; }
+.recusa-botoes { display: flex; gap: 10px; flex-wrap: wrap; }
+.recusa-botoes button { flex: 1 1 160px; min-height: 46px; border-radius: 12px; font-size: 14px; font-weight: 700; }
+.bt-enviar-recusa { border: 2px solid var(--preto); background: var(--preto); color: var(--branco); }
+.bt-cancelar { border: 2px solid var(--borda-campo); background: var(--branco); color: var(--tinta); }
+
 @media (max-width: 560px) {
   .topo { padding: 28px 18px 36px; }
   .conteudo { padding: 24px 14px 200px; gap: 20px; }
